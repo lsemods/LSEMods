@@ -11,7 +11,7 @@ const POLICY = [
   },
   {
     title: "Stays in your browser",
-    body: "Your plan and marks are saved on this device only. Use Export in Course Builder to back them up.",
+    body: "Your plan and marks are saved on this device only. Use Export in Degree Planner to back them up.",
     icon: HardDrive,
   },
   {

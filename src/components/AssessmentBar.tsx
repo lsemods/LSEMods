@@ -50,6 +50,7 @@ export function AssessmentBar({
   return (
     <div className={cn("space-y-2", className)}>
       <div
+        // Only the bar's outer ends are rounded; segments meet at straight edges
         className="flex h-3.5 gap-0.5 overflow-hidden rounded-full bg-lilac sm:h-3"
         role="img"
         aria-label={cleaned.map((i) => `${i.type} ${i.weight}%`).join(", ")}
@@ -57,7 +58,7 @@ export function AssessmentBar({
         {cleaned.map((i, n) => (
           <div
             key={`${i.type}-${n}`}
-            className={cn("rounded-full", assessmentColorClass(i.type))}
+            className={assessmentColorClass(i.type)}
             style={{ width: `${Math.min(100, (i.weight / Math.max(total, 100)) * 100)}%` }}
           />
         ))}

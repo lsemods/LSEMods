@@ -10,9 +10,9 @@ test("catalogue search and course page", async ({ page }) => {
   await expect(page.getByRole("button", { name: /Add to Plan/i }).first()).toBeVisible();
 });
 
-test("builder loads", async ({ page }) => {
+test("degree planner loads", async ({ page }) => {
   await page.goto("/builder");
-  await expect(page.getByRole("heading", { name: /Course Builder/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Degree Planner/i })).toBeVisible();
   await expect(page.getByRole("tab", { name: /Degree Plan/i })).toBeVisible();
 });
 

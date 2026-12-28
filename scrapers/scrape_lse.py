@@ -50,6 +50,11 @@ def page_to_lines(html: str) -> list[str]:
     for t in soup(["script", "style", "nav", "footer"]):
         t.decompose()
     main = soup.body or soup
+    # Italics and super/subscripts sit inside a sentence, so they must not start a new line
+    # (one reading, "Davis, Mike. 2006. <em>Planet of Slums</em>. London: Verso.", used to become three)
+    for t in main.find_all(["em", "i", "sup", "sub"]):
+        t.unwrap()
+    main.smooth()
     text = main.get_text("\n")
     lines = [re.sub(r"[ \t\u00a0]+", " ", l).strip() for l in text.splitlines()]
     return [l for l in lines if l]

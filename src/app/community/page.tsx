@@ -6,7 +6,7 @@ export const metadata = { title: "Community" };
 const SEND_IDEAS = [
   "A screenshot of something confusing on your phone",
   "A course with wrong assessment data or missing weights",
-  "Builder ideas: programme rules, export formats, grades",
+  "Planner ideas: programme rules, export formats, grades",
 ];
 
 export default function CommunityPage() {

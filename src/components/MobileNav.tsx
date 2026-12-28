@@ -18,7 +18,7 @@ export function MobileNav() {
       <ul className="grid w-full grid-cols-4">
         {NAV_LINKS.map(({ href, label, icon: Icon }) => {
           const short =
-            href === "/builder" ? "Builder" : href === "/support" ? "Support" : label;
+            href === "/builder" ? "Planner" : href === "/support" ? "Support" : label;
           return (
             <li key={href} className="min-w-0">
               <Link

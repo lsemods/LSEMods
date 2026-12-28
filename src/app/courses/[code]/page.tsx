@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { readFile } from "fs/promises";
 import path from "path";
 import { AssessmentDetails } from "@/components/AssessmentDetails";
+import { joinReadingLines } from "@/lib/readingList";
 import { AddToPlanButton } from "@/components/AddToPlanButton";
 import { PrereqTree } from "@/components/PrereqTree";
 import { Reviews } from "@/components/Reviews";
@@ -65,7 +66,7 @@ export default async function CoursePage({
       isMeaningfulListText(s) &&
       !/copyright|freedom of information|terms of use|social media|report a page/i.test(s),
   );
-  const reading = (course.indicativeReading || []).filter(isMeaningfulListText);
+  const reading = joinReadingLines(course.indicativeReading || []).filter(isMeaningfulListText);
   const unlocks = [
     ...new Set(
       (course.unlocks || [])

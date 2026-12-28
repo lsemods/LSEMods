@@ -12,7 +12,7 @@ export const NAV_LINKS: readonly {
   icon: LucideIcon;
 }[] = [
   { href: "/courses", label: "Courses", icon: BookOpen },
-  { href: "/builder", label: "Course Builder", icon: CalendarRange },
+  { href: "/builder", label: "Degree Planner", icon: CalendarRange },
   { href: "/community", label: "Community", icon: MessagesSquare },
   { href: "/support", label: "Support us", icon: HeartHandshake },
 ];
