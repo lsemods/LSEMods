@@ -65,6 +65,7 @@ export const SITE_URL = allowPublicUrl(
     return (
       host === "lsemods.com" ||
       host.endsWith(".lsemods.com") ||
+      host === "lsemods.vercel.app" ||
       isPrivateLanHost(host)
     );
   },

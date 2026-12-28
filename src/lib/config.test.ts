@@ -30,6 +30,14 @@ describe("config allowlists", () => {
     expect(SITE_URL).toBe("http://localhost:3000");
   });
 
+  it("accepts the site's own Vercel address, but not other vercel.app sites", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://lsemods.vercel.app");
+    expect((await import("./config")).SITE_URL).toBe("https://lsemods.vercel.app");
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://someone-else.vercel.app");
+    expect((await import("./config")).SITE_URL).toBe("https://lsemods.com");
+  });
+
   it("rejects javascript: Telegram URLs", async () => {
     vi.stubEnv("NEXT_PUBLIC_TELEGRAM_URL", "javascript:alert(1)");
     const { TELEGRAM_URL } = await import("./config");
