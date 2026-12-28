@@ -37,6 +37,7 @@ export function Reviews({ code, title }: { code: string; title: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const validCode = isValidCourseCode(code);
 
   useEffect(() => {
@@ -56,14 +57,18 @@ export function Reviews({ code, title }: { code: string; title: string }) {
           s.setAttribute("data-timestamp", String(Date.now()));
           // No crossOrigin: Disqus's embed.js isn't served for CORS loading, so "anonymous" makes the
           // browser refuse it. This matches Disqus's own embed code.
-          s.onerror = () => setFailed(true);
+          s.onerror = () => {
+            // Remove the dead tag, or the "already added" check above would block every later attempt.
+            s.remove();
+            setFailed(true);
+          };
           document.body.appendChild(s);
         }
       }
     } catch {
       setFailed(true);
     }
-  }, [load, code, title, validCode]);
+  }, [load, attempt, code, title, validCode]);
 
   if (!DISQUS_SHORTNAME || !validCode) return null;
 
@@ -79,19 +84,23 @@ export function Reviews({ code, title }: { code: string; title: string }) {
       </p>
       {failed && (
         <p className="mt-3 text-sm text-status-check-text" role="alert">
-          Comments couldn’t load. Try refreshing the page.
+          Comments couldn’t load. An ad blocker or tracking protection may be blocking Disqus.
         </p>
       )}
-      {!load && !failed && (
+      {(!load || failed) && (
         <button
           type="button"
           className="btn-dark mt-4 inline-flex items-center px-5 text-sm"
-          onClick={() => setLoad(true)}
+          onClick={() => {
+            if (failed) setAttempt((n) => n + 1);
+            setFailed(false);
+            setLoad(true);
+          }}
         >
-          Load Comments
+          {failed ? "Try Again" : "Load Comments"}
         </button>
       )}
-      {load && !failed && <div id="disqus_thread" className="mt-4" />}
+      {load && !failed && <div id="disqus_thread" className="mt-4 [color-scheme:light]" />}
     </section>
   );
 }

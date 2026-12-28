@@ -22,4 +22,14 @@ describe("security policy lets Disqus comments load", () => {
     const strip = (c: string) => c.replace(/;\s*upgrade-insecure-requests/, "").trim();
     expect(strip(fromFile)).toBe(strip(CONTENT_SECURITY_POLICY));
   });
+
+  it("vercel.json has the same policy as securityHeaders.ts", () => {
+    const vercel = JSON.parse(readFileSync(path.join(__dirname, "..", "..", "vercel.json"), "utf8")) as {
+      headers: { headers: { key: string; value: string }[] }[];
+    };
+    const policies = vercel.headers.flatMap((h) => h.headers).filter((h) => h.key === "Content-Security-Policy");
+    expect(policies.length).toBeGreaterThan(0);
+    const strip = (c: string) => c.replace(/;\s*upgrade-insecure-requests/, "").trim();
+    for (const p of policies) expect(strip(p.value)).toBe(strip(CONTENT_SECURITY_POLICY));
+  });
 });
