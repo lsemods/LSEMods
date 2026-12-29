@@ -51,6 +51,35 @@ export function assessmentColorClass(type: string): string {
   return "bg-assess-coursework";
 }
 
+const ASSESSMENT_COLORS = [
+  "bg-assess-exam",
+  "bg-assess-coursework",
+  "bg-assess-participation",
+  "bg-assess-amber",
+  "bg-assess-rose",
+];
+
+/**
+ * One color per component, so no two parts of a course's assessment look the same. Each keeps its type's
+ * usual color (exam, coursework, participation) unless an earlier component has it; then the next free one.
+ */
+export function assessmentColorClasses(types: string[]): string[] {
+  const usual = types.map(assessmentColorClass);
+  const used = new Set<string>();
+  const out = usual.map((c) => {
+    if (used.has(c)) return null;
+    used.add(c);
+    return c;
+  });
+  const spare = ["bg-assess-amber", "bg-assess-rose", ...ASSESSMENT_COLORS];
+  return out.map((c, n) => {
+    if (c) return c;
+    const next = spare.find((x) => !used.has(x)) ?? ASSESSMENT_COLORS[n % ASSESSMENT_COLORS.length];
+    used.add(next);
+    return next;
+  });
+}
+
 export function colorForCode(code: string): string {
   let h = 0;
   for (let i = 0; i < code.length; i++) h = (h * 31 + code.charCodeAt(i)) >>> 0;

@@ -18,6 +18,8 @@
   --mint-fg: #1b1640;
   --marigold: #fed062;
   --assess-exam: #2e2378;
+  --assess-amber: #f5a524;
+  --assess-rose: #ec6a8c;
   --assess-coursework: #8e84e8;
   --assess-participation: #3ee5c9;
   --term-at-bg: #ffe9d6;
@@ -71,6 +73,8 @@ html.dark {
   --mint-fg: #1b1640;
   --marigold: #fed062;
   --assess-exam: #8e84e8;
+  --assess-amber: #fbbf4d;
+  --assess-rose: #ff8fa8;
   --assess-coursework: #b5adf0;
   --assess-participation: #3ee5c9;
   --term-at-bg: #3a2a1a;
@@ -118,6 +122,8 @@ html.dark {
   --color-mint-fg: var(--mint-fg);
   --color-marigold: var(--marigold);
   --color-assess-exam: var(--assess-exam);
+  --color-assess-amber: var(--assess-amber);
+  --color-assess-rose: var(--assess-rose);
   --color-assess-coursework: var(--assess-coursework);
   --color-assess-participation: var(--assess-participation);
   --color-term-at: var(--term-at);

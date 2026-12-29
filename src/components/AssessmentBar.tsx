@@ -1,6 +1,6 @@
 import { TriangleAlert } from "lucide-react";
 import type { AssessmentItem } from "@/lib/types";
-import { assessmentColorClass } from "@/lib/labels";
+import { assessmentColorClasses } from "@/lib/labels";
 import { cn } from "@/lib/cn";
 
 export function AssessmentBar({
@@ -16,6 +16,7 @@ export function AssessmentBar({
   needsChecking?: boolean;
 }) {
   const cleaned = items.filter((i) => i && typeof i.weight === "number" && i.weight > 0);
+  const colors = assessmentColorClasses(cleaned.map((i) => i.type));
   const total = cleaned.reduce((s, i) => s + i.weight, 0);
   const totalOk = Math.abs(total - 100) < 0.05;
   if (!cleaned.length) {
@@ -39,7 +40,7 @@ export function AssessmentBar({
           : "text-xs text-muted",
       )}
     >
-      <span className={cn("size-2.5 shrink-0 rounded-full", assessmentColorClass(i.type))} aria-hidden />
+      <span className={cn("size-2.5 shrink-0 rounded-full", colors[n])} aria-hidden />
       <span>
         {i.type}{" "}
         <span className={legendInline ? "font-data font-bold text-indigo" : "font-data"}>{i.weight}%</span>
@@ -50,15 +51,15 @@ export function AssessmentBar({
   return (
     <div className={cn("space-y-2", className)}>
       <div
-        // Only the bar's outer ends are rounded; segments meet at straight edges
-        className="flex h-3.5 gap-0.5 overflow-hidden rounded-full bg-lilac sm:h-3"
+        // Only the bar's outer ends are rounded; each segment has its own color, so they sit edge to edge
+        className="flex h-3.5 overflow-hidden rounded-full bg-lilac sm:h-3"
         role="img"
         aria-label={cleaned.map((i) => `${i.type} ${i.weight}%`).join(", ")}
       >
         {cleaned.map((i, n) => (
           <div
             key={`${i.type}-${n}`}
-            className={assessmentColorClass(i.type)}
+            className={colors[n]}
             style={{ width: `${Math.min(100, (i.weight / Math.max(total, 100)) * 100)}%` }}
           />
         ))}
